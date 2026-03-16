@@ -35,34 +35,18 @@ https://github.com/harvard-lil/warc-gpt/assets/625889/8ea3da4a-62a1-4ffa-a510-ef
 ---
 
 ## Installation
-WARC-GPT requires the following machine-level dependencies to be installed. 
+WARC-GPT requires the following machine-level dependencies to be installed.
 
 - [Python 3.11+](https://python.org)
-- [Python Poetry](https://python-poetry.org/)
+- [uv](https://docs.astral.sh/uv/)
 
 Use the following commands to clone the project and install its dependencies:
 
 ```bash
 git clone https://github.com/harvard-lil/warc-gpt.git
 cd warc-gpt
-poetry env use 3.11
-poetry install
+uv sync
 ```
-
-If you don't want to use Poetry, or are in some context where that
-doesn't work, you can clone the repo, create a virtual environment,
-and install the dependencies like this:
-
-```bash
-git clone https://github.com/harvard-lil/warc-gpt.git
-cd warc-gpt
-python3 -m venv env
-. env/bin/activate
-pip install .
-```
-
-If you choose this method, remove the prefix `poetry run ` from the
-commands below.
 
 [☝️ Summary](#summary)
 
@@ -98,10 +82,10 @@ Place the WARC files you would to explore with WARC-GPT under `./warc` and run t
 - Store these embeddings in a vector store, so it can be used as WARC-GPT's knowledge base.
 
 ```bash
-poetry run flask ingest
+uv run flask ingest
 
 # May help with performance in certain cases: only ingest 1 chunk of text at a time.
-poetry run flask ingest --batch-size 1
+uv run flask ingest --batch-size 1
 ```
 
 **Note:** Running `ingest` clears the `./chromadb` folder.
@@ -115,8 +99,8 @@ poetry run flask ingest --batch-size 1
 The following command will start WARC-GPT's server on port `5000`.
 
 ```bash
-poetry run flask run
-# Not: Use --port to use a different port
+uv run flask run
+# Note: Use --port to use a different port
 ```
 
 [☝️ Summary](#summary)
@@ -191,13 +175,13 @@ WARC-GPT allows for generating basic interactive [T-SNE](https://en.wikipedia.or
 Use the `visualize` command to do so:
 
 ```bash
-poetry run flask visualize
+uv run flask visualize
 ```
 
 `visualize` takes a `--questions` option which allows to place questions on the plot:
 
 ```bash
-poetry run flask visualize --questions="Who am I?;Who are you?"
+uv run flask visualize --questions="Who am I?;Who are you?"
 ```
 
 [☝️ Summary](#summary)
